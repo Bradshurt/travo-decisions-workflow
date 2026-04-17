@@ -87,7 +87,7 @@ class MediaController extends Controller
             $this->notFound();
         }
 
-        $project = $this->projectModel->findByIdForUser((int) $media['entity_id'], $userId);
+        $project = $this->projectModel->getByIdForUser((int) $media['entity_id'], $userId);
 
         if (!$project) {
             $this->notFound();

@@ -52,16 +52,17 @@ class Project {
 
     public function create(array $data): bool
     {
-        $sql = "INSERT INTO projects (title, status, description, progress)
-                VALUES (:title, :status, :description, :progress)";
+        $sql = "INSERT INTO projects (user_id, title, status, description, progress)
+                VALUES (:user_id, :title, :status, :description, :progress)";
 
         $stmt = $this->pdo->prepare($sql);
 
         return $stmt->execute([
-            'title' => $data['title'],
-            'status' => $data['status'],
-            'description' => $data['description'],
-            'progress' => $data['progress']
+            'user_id'       => $data['user_id'],
+            'title'         => $data['title'],
+            'status'        => $data['status'],
+            'description'   => $data['description'],
+            'progress'      => $data['progress']
         ]);
     }
 

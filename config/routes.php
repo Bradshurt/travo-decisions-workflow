@@ -26,4 +26,12 @@ $router->post('/login', [AuthController::class, 'login']);
 $router->post('/logout', [AuthController::class, 'logout']);
 $router->get('/account', [AuthController::class, 'account']);
 
+// Routes pour les décisions
+$router->get('/projects/{id}/decisions', [DecisionController::class, 'index']);
+$router->get('/projects/{id}/decisions/create', [DecisionController::class, 'create']);
+$router->post('/projects/{id}/decisions/store', [DecisionController::class, 'store']);
+$router->get('/projects/{id}/decisions/{decisionId}', [DecisionController::class, 'show']);
+$router->post('/projects/{id}/decisions/{decisionId}/transition', [DecisionController::class, 'transition']);
+$router->post('/projects/{id}/decisions/{decisionId}/delete', [DecisionController::class, 'destroy']);
+
 $router->post('/media/store', [MediaController::class, 'store']);

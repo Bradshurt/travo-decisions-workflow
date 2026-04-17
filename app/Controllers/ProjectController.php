@@ -42,12 +42,18 @@ class ProjectController extends Controller {
     function store(): void{
 
         $userId = $this->requireAuth();
+
         $validator = Validator::make($_POST, [
-            'title' => 'required|max:255',
-            'status' => 'required|in:En cours,Terminé,En attente',
-            'description' => 'required',
-            'progress' => 'required|integer|between:0,100'
+            'title'         => 'required|max:255',
+            'status'        => 'required|in:En cours,Terminé,En attente',
+            'description'   => 'required',
+            'progress'      => 'required|integer|between:0,100'
         ]);
+
+        $title          = trim($_POST['title'] ?? '');
+        $status         = trim($_POST['status'] ?? '');
+        $description    = trim($_POST['description'] ?? '');
+        $progress       = (int) ($_POST['progress'] ?? 0);
 
         if ($validator->fails()) {
             $errors = $validator->errors();
@@ -56,10 +62,11 @@ class ProjectController extends Controller {
         }
 
         if(!$this->projectModel->create([
-            'title' => $title,
-            'status' => $status,
-            'description' => $description,
-            'progress' => $progress
+            'user_id'       => $userId,
+            'title'         => $title,
+            'status'        => $status,
+            'description'   => $description,
+            'progress'      => $progress
         ])) {
             Notification::setFlash('error', 'Une erreur est survenue lors de la création du projet.');
             $this->redirect('/projects/create');
